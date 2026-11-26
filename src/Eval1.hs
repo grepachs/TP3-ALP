@@ -17,14 +17,14 @@ import           Control.Monad                  ( liftM
                                                 )
 
 -- Entornos
-type  = M.Map Variable Int
+type Env = M.Map Variable Int
 
 -- Entorno nulo
-init :: 
-init = M.empty
+initEnv :: Env
+initEnv = M.empty
 
 -- Mónada estado
-newtype State a = State { runState ::  -> Pair a  }
+newtype State a = State { runState :: Env -> Pair a Env }
 
 instance Monad State where
   return x = State (\s -> (x :!: s))
@@ -46,8 +46,8 @@ instance MonadState State where
 -- Ejercicio 1.b: Implementar el evaluador utilizando la monada State
 
 -- Evalua un programa en el estado nulo
-eval :: Comm -> 
-eval p = snd (runState (stepCommStar p) init)
+eval :: Comm -> Env
+eval p = snd (runState (stepCommStar p) initEnv)
 
 -- Evalua multiples pasos de un comando, hasta alcanzar un Skip
 stepCommStar :: MonadState m => Comm -> m ()
