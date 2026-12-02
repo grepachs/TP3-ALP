@@ -29,134 +29,139 @@ Demostremos que se cumplen las tres leyes monádicas:
   
     \par\noindent\hspace*{-\leftmargin}%
     \begin{minipage}{\textwidth}
-      \begin{align*}
-      & \texttt{return x >>= f} \\[0.3em]
-      &= \quad \{\texttt{return.1}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> (x:!:s)) >>= f} \\[0.3em]
-      &= \quad \{\texttt{(>>=).1}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState (State ($\lambda$s'' -> (x:!:s''))) s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v) s')} \\[0.3em]
-      &= \quad \{\texttt{runState (State g) = g}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = ($\lambda$s'' -> (x:!:s'')) s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v) s')} \\
-      &= \quad \{\beta\text{\texttt{-reducción}}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = (x:!:s)} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v) s')} \\[0.3em]
-      &= \quad \{\texttt{evaluación del let}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> runState (f x) s)} \\[0.3em]
-      &= \quad \{\eta\text{\texttt{-reducción}\}} \\[0.3em]
-      & \texttt{State (runState (f x))} \\[0.3em]
-      &= \quad \{\texttt{State (runState g) = g}\} \\[0.3em]
+      \begin{flalign*}
+      & \texttt{return x >>= f}  &&\\[0.3em]
+      &= \quad \{\texttt{return.1}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> (x:!:s)) >>= f}  &&\\[0.3em]
+      &= \quad \{\texttt{(>>=).1}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState (State ($\lambda$s'' -> (x:!:s''))) s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{runState (State g) = g}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = ($\lambda$s'' -> (x:!:s'')) s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v) s')}  &&\\
+      &= \quad \{\beta\text{\texttt{-reducción}}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = (x:!:s)}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{evaluación del let}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> runState (f x) s)}  &&\\[0.3em]
+      &= \quad \{\eta\text{\texttt{-reducción}\}}  &&\\[0.3em]
+      & \texttt{State (runState (f x))}  &&\\[0.3em]
+      &= \quad \{\texttt{State (runState g) = g}\}  &&\\[0.3em]
       & \texttt{f x}
-      \end{align*}
+      \end{flalign*}
     \end{minipage}
     \bigskip
     
   \pagebreak
   \item \texttt{\underline{m >>= return $\equiv$ m}}
-  
+ 
     \par\noindent\hspace*{-\leftmargin}%
     \begin{minipage}{\textwidth}
-      \begin{align*}
-      & \texttt{m >>= return} \\[0.3em]
-      &= \quad \{\texttt{m = State (runState m)}\} \\[0.3em]
-      & \texttt{State (runState m) >>= return} \\[0.3em]
-      &= \quad \{\texttt{(>>=).1}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState (State (runState m)) s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (return v) s')} \\[0.3em]
-      &= \quad \{\texttt{runState (State g) = g}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (return v) s')} \\[0.3em]
-      &= \quad \{\texttt{return.1}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (State ($\lambda$s'' -> (v:!:s''))) s')} \\[0.3em]
-      &= \quad \{\texttt{runState (State g) = g}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in ($\lambda$s'' -> (v:!:s'')) s')} \\[0.3em]
-      &= \quad \{\beta\text{\texttt{-reducción}}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in (v:!:s'))} \\[0.3em]
-      &= \quad \{\texttt{evaluación del let}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> runState m s)} \\[0.3em]
-      &= \quad \{\eta\text{\texttt{-reducción}}\} \\[0.3em]
-      & \texttt{State (runState m)} \\[0.3em]
-      &= \quad \{\texttt{State (runState m) = m}\} \\[0.3em]
+      \begin{flalign*}
+      & \texttt{m >>= return}  &&\\[0.3em]
+      &= \quad \{\texttt{m = State (runState m)}\}  &&\\[0.3em]
+      & \texttt{State (runState m) >>= return}  &&\\[0.3em]
+      &= \quad \{\texttt{(>>=).1}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState (State (runState m)) s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (return v) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{runState (State g) = g}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (return v) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{return.1}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (State ($\lambda$s'' -> (v:!:s''))) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{runState (State g) = g}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in ($\lambda$s'' -> (v:!:s'')) s')}  &&\\[0.3em]
+      &= \quad \{\beta\text{\texttt{-reducción}}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in (v:!:s'))}  &&\\[0.3em]
+      &= \quad \{\texttt{evaluación del let}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> runState m s)}  &&\\[0.3em]
+      &= \quad \{\eta\text{\texttt{-reducción}}\}  &&\\[0.3em]
+      & \texttt{State (runState m)}  &&\\[0.3em]
+      &= \quad \{\texttt{State (runState m) = m}\}  &&\\[0.3em]
       & \texttt{m}
-      \end{align*}
+      \end{flalign*}
     \end{minipage}
     \bigskip
     
   \pagebreak
-  \item \texttt{\underline{(m >>= f) >>= g $\equiv$ m >>= ($\backslash$x -> f x >>= g)}}
+  \item \texttt{\underline{(m >>= f) >>= g $\equiv$ m >>= ($\lambda$x -> f x >>= g)}}
 
     \par\noindent\hspace*{-\leftmargin}%
     \begin{minipage}{\textwidth}
-      \begin{align*}
-      & \texttt{(m >>= f) >>= g} \\[0.3em]
-      &= \quad \{\texttt{m = State (runState m)}\} \\[0.3em]
-      & \texttt{((State (runState m)) >>= f) >>= g} \\[0.3em]
-      &= \quad \{\texttt{(>>=).1}\} \\[0.3em]
-      & \texttt{(State ($\lambda$s -> let (v:!:s') = runState (State (runState m)) s} \\
-      & \texttt{\phantom{(State ($\lambda$s -> }in runState (f v) s')) >>= g} \\[0.3em]
-      &= \quad \{\texttt{runState (State h) = h}\} \\[0.3em]
-      & \texttt{(State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{(State ($\lambda$s -> }in runState (f v) s')) >>= g} \\[0.3em]
-      &= \quad \{\texttt{(>>=).1}\} \\[0.3em]
-      & \texttt{State ($\lambda$s ->} \\
-      & \quad \texttt{let (v':!:s'') = runState (State ($\lambda$s''' -> let (v:!:s') = runState m s'''} \\
-      & \texttt{\phantom{\quad let (v':!:s'') = runState (State ($\lambda$s''' -> }in runState (f v) s')) s} \\
-      & \texttt{\quad in runState (g v') s'')} \\[0.3em]
-      &= \quad \{\texttt{runState (State h) = h}\} \\[0.3em]
-      & \texttt{State ($\lambda$s ->} \\
-      & \texttt{\quad let (v':!:s'') = ($\lambda$s''' -> let (v:!:s') = runState m s'''} \\
-      & \texttt{\phantom{\quad let (v':!:s'') = ($\lambda$s''' -> }in runState (f v) s') s} \\
-      & \texttt{\quad in runState (g v') s'')} \\[0.3em]
-      &= \quad \{\beta\text{\texttt{-reducción}}\} \\[0.3em]
-      & \texttt{State ($\lambda$s ->} \\
-      & \texttt{\quad let (v':!:s'') = let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{\quad let (v':!:s'') = let (v:!:s') = }in runState (f v) s'} \\
-      & \texttt{\quad in runState (g v') s'')} \\[0.3em]
-      &= \quad \{\texttt{aplanamiento del let}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> let }(v':!:s'') = runState (f v) s'} \\
+      \begin{flalign*}
+      & \texttt{(m >>= f) >>= g}  &&\\[0.3em]
+      &= \quad \{\texttt{m = State (runState m)}\}  &&\\[0.3em]
+      & \texttt{((State (runState m)) >>= f) >>= g}  &&\\[0.3em]
+      &= \quad \{\texttt{(>>=).1}\}  &&\\[0.3em]
+      & \texttt{(State ($\lambda$s -> let (v:!:s') = runState (State (runState m)) s}  &&\\
+      & \texttt{\phantom{(State ($\lambda$s -> }in runState (f v) s')) >>= g}  &&\\[0.3em]
+      &= \quad \{\texttt{runState (State h) = h}\}  &&\\[0.3em]
+      & \texttt{(State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{(State ($\lambda$s -> }in runState (f v) s')) >>= g}  &&\\[0.3em]
+      &= \quad \{\texttt{(>>=).1}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s ->}  &&\\
+      & \quad \texttt{let (v':!:s'') = runState (State ($\lambda$s''' -> let (v:!:s') = runState m s'''}  &&\\
+      & \texttt{\phantom{\quad let (v':!:s'') = runState (State ($\lambda$s''' -> }in runState (f v) s')) s}  &&\\
+      & \texttt{\quad in runState (g v') s'')}  &&\\[0.3em]
+      &= \quad \{\texttt{runState (State h) = h}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s ->}  &&\\
+      & \texttt{\quad let (v':!:s'') = ($\lambda$s''' -> let (v:!:s') = runState m s'''}  &&\\
+      & \texttt{\phantom{\quad let (v':!:s'') = ($\lambda$s''' -> }in runState (f v) s') s}  &&\\
+      & \texttt{\quad in runState (g v') s'')}  &&\\[0.3em]
+      &= \quad \{\beta\text{\texttt{-reducción}}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s ->}  &&\\
+      & \texttt{\quad let (v':!:s'') = let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{\quad let (v':!:s'') = let (v:!:s') = }in runState (f v) s'}  &&\\
+      & \texttt{\quad in runState (g v') s'')}  &&\\[0.3em]
+      &= \quad \{\texttt{aplanamiento del let}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> let }(v':!:s'') = runState (f v) s'}  &&\\
       & \texttt{\phantom{State ($\lambda$s -> }in runState (g v') s'')}
-      \end{align*}
+      \end{flalign*}
     \end{minipage}
 
     \par\noindent\hspace*{-\leftmargin}%
     \begin{minipage}{\textwidth}
     Por otro lado,
     
-    \begin{align*}
-      & \texttt{m >>= (\textbackslash x -> f x >>= g)} \\[0.3em]
-      &= \quad \{\texttt{m = State (runState m)}\} \\[0.3em]
-      & \texttt{State (runState m) >>= (\textbackslash x -> f x >>= g)} \\[0.3em]
-      &= \quad \{\texttt{(>>=)}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState (State (runState m)) s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState ((\textbackslash x -> f x >>= g) v) s')} \\[0.3em]
-      &= \quad \{\texttt{runState (State h) = h}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState ((\textbackslash x -> f x >>= g) v) s')} \\[0.3em]
-      &= \quad \{\beta\text{\texttt{-reducción}}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v >>= g) s')} \\[0.3em]
-      &= \quad \{\texttt{(>>=).1}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in runState (State ($\lambda$s''' -> let (v':!:s'') = runState (f v) s'''} \\
-      & \texttt{\phantom{State ($\lambda$s -> in runState (State ($\lambda$s''' -> }in runState (g v') s'')) s')} \\[0.3em]
-      &= \quad \{\texttt{runState (State h) = h}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in ($\lambda$s''' -> let (v':!:s'') = runState (f v) s'''} \\
-      & \texttt{\phantom{State ($\lambda$s -> in ($\lambda$s''' -> }in runState (g v') s'') s')} \\[0.3em]
-      &= \quad \{\beta\text{\texttt{-reducción}}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> }in let (v':!:s'') = runState (f v) s'} \\
-      & \texttt{\phantom{State ($\lambda$s -> in }in runState (g v') s'')} \\[0.3em]
-      &= \quad \{\texttt{aplanamiento del let}\} \\[0.3em]
-      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s} \\
-      & \texttt{\phantom{State ($\lambda$s -> let }(v':!:s'') = runState (f v) s'} \\
+    \begin{flalign*}
+      & \texttt{m >>= ($\lambda$x -> f x >>= g)}  &&\\[0.3em]
+      &= \quad \{\texttt{m = State (runState m)}\}  &&\\[0.3em]
+      & \texttt{State (runState m) >>= ($\lambda$x -> f x >>= g)}  &&\\[0.3em]
+      &= \quad \{\texttt{(>>=)}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState (State (runState m)) s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (($\lambda$x -> f x >>= g) v) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{runState (State h) = h}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (($\lambda$x -> f x >>= g) v) s')}  &&\\[0.3em]
+      &= \quad \{\beta\text{\texttt{-reducción}}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (f v >>= g) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{(>>=).1}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in runState (State ($\lambda$s''' -> let (v':!:s'') = runState (f v) s'''}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> in runState (State ($\lambda$s''' -> }in runState (g v') s'')) s')}  &&\\[0.3em]
+      &= \quad \{\texttt{runState (State h) = h}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in ($\lambda$s''' -> let (v':!:s'') = runState (f v) s'''}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> in ($\lambda$s''' -> }in runState (g v') s'') s')}  &&\\[0.3em]
+      &= \quad \{\beta\text{\texttt{-reducción}}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> }in let (v':!:s'') = runState (f v) s'}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> in }in runState (g v') s'')}  &&\\[0.3em]
+      &= \quad \{\texttt{aplanamiento del let}\}  &&\\[0.3em]
+      & \texttt{State ($\lambda$s -> let (v:!:s') = runState m s}  &&\\
+      & \texttt{\phantom{State ($\lambda$s -> let }(v':!:s'') = runState (f v) s'}  &&\\
       & \texttt{\phantom{State ($\lambda$s -> }in runState (g v') s'')}
-    \end{align*}
+    \end{flalign*}
+
+    \bigskip
+
+    \noindent Como ambos desarrollos llegan a la misma expresión, concluimos que\\[0.5em]
+    \texttt{(m >>= f) >>= g} $\equiv$ \texttt{m >>= ($\lambda$x -> f x >>= g)}.
 
     \end{minipage}
 
